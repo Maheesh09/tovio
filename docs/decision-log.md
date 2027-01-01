@@ -13,3 +13,8 @@ Small decisions made while building, newest last. Each one says what was chosen 
 | 2027-01-02 | Add Alembic in M3 | The `ai` schema has no tables before then. |
 | 2027-01-02 | Support GitHub Codespaces as well as a local machine | The full stack is heavy for a laptop with 8 GB RAM, and Codespaces runs the same Compose files. |
 | 2027-01-02 | Force LF line endings | Scripts with Windows line endings fail inside Linux containers. |
+| 2027-01-02 | The service Compose file lives in `infra/`, and a small root `compose.yaml` includes it | Deployment files stay together, and `docker compose up` still works from the root. |
+| 2027-01-02 | Each database user owns its own schema, and nobody else has rights on it | The database enforces the boundary between the services, even if the code has a bug. |
+| 2027-01-02 | No Redis password in local development | The port is open only to the machine itself. Deployed Redis gets its own settings in M5. |
+| 2027-01-02 | SeaweedFS telemetry is off | It sends usage statistics to an outside server by default. |
+| 2027-01-02 | Codespaces uses the standard `universal` image | It includes Docker, and GitHub does not count its storage against the free allowance. |
