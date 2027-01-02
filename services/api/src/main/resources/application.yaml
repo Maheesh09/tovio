@@ -28,3 +28,7 @@ management:
         # Liveness leaves the database out, because restarting the API would not repair it.
         readiness:
           include: readinessState,db
+
+logging:
+  pattern:
+    correlation: "[%X{correlationId:-}] "
