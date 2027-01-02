@@ -22,3 +22,5 @@ Small decisions made while building, newest last. Each one says what was chosen 
 | 2027-01-02 | API tests use the real database setup script and the limited `tovio_app` user | A missing permission fails in a test, not after deployment. |
 | 2027-01-02 | Plain JDBC starter for now | M0 has no tables. The choice of data access library belongs with the first table in M1. |
 | 2027-01-02 | No empty first migration | Flyway already creates its history table. The first real table gets `V1`. |
+| 2027-01-02 | A caller's correlation ID is accepted only if it is 8 to 64 letters, digits or hyphens | The ID is written to the logs, so free text could forge log lines. |
+| 2027-01-02 | JSON logs in Docker, plain text when run directly | Machines read the first, a developer reads the second. |
