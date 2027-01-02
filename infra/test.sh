@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 export POSTGRES_PORT=15432 REDIS_PORT=16379 S3_PORT=18333
+services=(postgres redis seaweedfs)
 compose() { docker compose -p tovio-test --env-file .env.example "$@"; }
 trap 'compose down -v >/dev/null 2>&1' EXIT
 
@@ -35,7 +36,7 @@ s3() {
 s3_url=http://127.0.0.1:$S3_PORT/test-bucket
 
 compose down -v >/dev/null 2>&1
-compose up -d --wait --quiet-pull >/dev/null 2>&1 || { compose ps; compose logs --tail 30; fail "services start healthy"; }
+compose up -d --wait --quiet-pull "${services[@]}" >/dev/null 2>&1 || { compose ps; compose logs --tail 30; fail "services start healthy"; }
 pass "services start healthy"
 
 as_app "CREATE TABLE app.probe (id int); INSERT INTO app.probe VALUES (1)" >/dev/null
@@ -56,7 +57,7 @@ expect "storage creates a bucket" "$(s3 -X PUT "$s3_url")" 200
 expect "storage accepts a file" "$(s3 -X PUT --data-binary hello "$s3_url/probe.txt")" 200
 
 compose down >/dev/null 2>&1
-compose up -d --wait >/dev/null 2>&1 || fail "services restart healthy"
+compose up -d --wait "${services[@]}" >/dev/null 2>&1 || fail "services restart healthy"
 expect "database rows survive a restart" "$(as_app 'SELECT count(*) FROM app.probe')" 1
 expect "queued jobs survive a restart" "$(compose exec -T redis redis-cli get probe)" queued
 expect "files survive a restart" "$(s3 "$s3_url/probe.txt")" 200

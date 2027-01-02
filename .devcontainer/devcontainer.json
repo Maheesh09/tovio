@@ -3,5 +3,5 @@
   "image": "mcr.microsoft.com/devcontainers/universal:6.1.15-noble",
   "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
   "postCreateCommand": "cp --update=none .env.example .env",
-  "forwardPorts": [5432, 6379, 8333]
+  "forwardPorts": [8080]
 }
