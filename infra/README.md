@@ -7,12 +7,13 @@ Docker Compose and deployment files. The root `compose.yaml` includes the one in
 | PostgreSQL 18 with pgvector | `localhost:5432` | All data, in separate `app` and `ai` schemas |
 | Redis | `localhost:6379` | Job queue and login sessions |
 | SeaweedFS | `localhost:8333` | S3-style storage for recordings |
+| API | `localhost:8080` | Spring Boot service |
 
 Ports are open only to your own machine. Passwords and ports come from `.env`.
 
 | Task | Command |
 |---|---|
-| Start | `docker compose up -d --wait` |
+| Start | `docker compose up -d --wait --build` |
 | Stop and keep the data | `docker compose down` |
 | Stop and delete all local data | `docker compose down -v` |
 | Check isolation, storage and restarts | `infra/test.sh` |

@@ -18,3 +18,7 @@ Small decisions made while building, newest last. Each one says what was chosen 
 | 2027-01-02 | No Redis password in local development | The port is open only to the machine itself. Deployed Redis gets its own settings in M5. |
 | 2027-01-02 | SeaweedFS telemetry is off | It sends usage statistics to an outside server by default. |
 | 2027-01-02 | Codespaces uses the standard `universal` image | It includes Docker, and GitHub does not count its storage against the free allowance. |
+| 2027-01-02 | Readiness includes the database, liveness does not | Restarting the API would not repair a database outage. |
+| 2027-01-02 | API tests use the real database setup script and the limited `tovio_app` user | A missing permission fails in a test, not after deployment. |
+| 2027-01-02 | Plain JDBC starter for now | M0 has no tables. The choice of data access library belongs with the first table in M1. |
+| 2027-01-02 | No empty first migration | Flyway already creates its history table. The first real table gets `V1`. |

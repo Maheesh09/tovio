@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: tovio-api
+  config:
+    # Lets the service run outside Docker with the same .env file as Compose.
+    import: "optional:file:../../.env[.properties]"
+  datasource:
+    url: ${APP_DB_URL:jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/tovio}
+    username: tovio_app
+    password: ${APP_DB_PASSWORD}
+    hikari:
+      # The default of 30 seconds would make health checks hang when the database is down.
+      connection-timeout: 3000
+  flyway:
+    default-schema: app
+    # The database setup script owns schema creation. This user is not allowed to do it.
+    create-schemas: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      group:
+        # Liveness leaves the database out, because restarting the API would not repair it.
+        readiness:
+          include: readinessState,db
