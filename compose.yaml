@@ -1,0 +1,5 @@
+name: tovio
+
+include:
+  - path: infra/compose.yaml
+    project_directory: .

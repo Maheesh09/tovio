@@ -4,7 +4,7 @@ Upload a meeting recording. Get the decisions and action items, each with the ex
 
 Many tools summarise meetings. Tovio focuses on **proof**: every decision and action item links to the part of the recording that supports it, and unsupported items are flagged for a person to review.
 
-> **Status:** early development. The foundation is being built, and there is nothing to run yet.
+> **Status:** early development. Only the local infrastructure runs so far.
 
 ## How it works
 
@@ -32,6 +32,23 @@ flowchart LR
 ```
 
 The AI service cannot read or write the `app` schema. It sends results to the API, which validates and saves them, so all permission rules live in one place.
+
+## Run it
+
+**In the cloud, with nothing to install:** on GitHub, choose **Code > Codespaces > Create codespace**. Docker and the `.env` file are ready when it opens. Then run:
+
+```bash
+docker compose up -d --wait
+```
+
+**On your own machine:** install Docker, then run:
+
+```bash
+cp .env.example .env
+docker compose up -d --wait
+```
+
+See [`infra`](infra) for the services, ports and checks.
 
 ## Repository
 
